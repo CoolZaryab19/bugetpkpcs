@@ -1,0 +1,6 @@
+{
+  "name": "BudgetPK PCs",
+  "description": "Custom gaming PCs at wholesale Islamabad & Rawalpindi pricing with 0% markup RAM, free assembly & thermal stress testing, and Moza Racing Direct Drive sim gear DDP pre-orders.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
