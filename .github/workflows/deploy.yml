@@ -1,0 +1,33 @@
+name: Deploy to GitHub Pages
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Locate project folder
+        id: find-dir
+        run: |
+          PKG_PATH=$(find . -maxdepth 2 -name "package.json" | head -n 1)
+          APP_DIR=$(dirname "$PKG_PATH")
+          echo "dir=$APP_DIR" >> $GITHUB_OUTPUT
+      - run: npm install --legacy-peer-deps
+        working-directory: ${{ steps.find-dir.outputs.dir }}
+      - run: npm run build
+        working-directory: ${{ steps.find-dir.outputs.dir }}
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ steps.find-dir.outputs.dir }}/dist
+      - uses: actions/deploy-pages@v4
